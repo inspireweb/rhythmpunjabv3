@@ -1,0 +1,101 @@
+title: Class Schedule | Rhythm Punjab Folk Arts Academy
+desc: Weekly class schedule for a Punjabi folk arts academy in Edmonton, showing Saturday and Sunday Bhangra and Dhol classes as colourful time blocks on a day timeline, with levels, ages and times. Phulkari-patterned banner, maroon and gold design with a centred crest logo. Timetable page.
+---
+<style>
+.where{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 18px;font-weight:700}
+.where span{color:var(--gold2)}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.day h2{margin:0;padding:18px 24px;font-size:34px;color:#fff;display:flex;justify-content:space-between;align-items:baseline}
+.day h2 small{font:700 15px var(--body);opacity:.9}
+.day.sat h2{background:#7a0f2e}
+.day.sun h2{background:#c8156d}
+.dtl{position:relative;margin:18px 18px 22px 74px}
+.dtl .hr{position:absolute;left:-58px;right:0;border-top:1px dashed #d9d4cc;font-size:13px;color:var(--soft)}
+.dtl .hr span{position:absolute;top:-10px;left:0;background:var(--panel);padding-right:6px}
+.blk{position:absolute;border-radius:14px;padding:10px 14px;color:#fff;overflow:hidden;box-shadow:0 8px 22px rgba(20,15,10,.14);border-left:5px solid rgba(255,255,255,.45);display:flex;flex-direction:column;justify-content:center}
+.blk b{font-size:17px;line-height:1.2}
+.blk span{font-size:14px;opacity:.95}
+.blk em{font-style:normal;font-size:13px;font-weight:700;background:rgba(255,255,255,.2);border-radius:999px;padding:1px 9px;align-self:flex-start;margin-top:4px}
+.list{margin-top:44px}
+.list table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.list th,.list td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.list th{background:var(--bg2);color:var(--ink);font-size:15px}
+.list td:first-child{font-weight:700}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+@media(max-width:600px){.list table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:calc(16px + 7em)}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-weight:700}}
+</style>
+<div class="page-hero">
+  <div class="kicker">Class schedule</div>
+  <h1>Weekend Bhangra &amp; Dhol classes</h1>
+  <p>Saturdays and Sundays, from beginners age 4 to the competition team.</p>
+  <div class="where">337 Woodvale Road West NW, Edmonton <span>&middot;</span> Call or text 780-288-4002</div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="week" id="week"></div>
+
+    <div class="list">
+      <h2 class="center">All classes</h2>
+      <table class="stack">
+        <thead><tr><th>Class</th><th>Day</th><th>Time</th><th>Who it's for</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band-red">
+  <div class="wrap center">
+    <h2>Found your class?</h2>
+    <p style="font-size:19px;max-width:620px;margin:0 auto 24px">Registration is open and spots are limited. Get in touch to save a place, then pay fees online.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-gold" href="trial.html">Book a trial class</a><a class="btn btn-line" style="border-color:#fff;color:#fff" href="fees.html">Pay fees</a></div>
+  </div>
+</section>
+
+<script>
+{
+/* ================================================================
+   CLASS SCHEDULE — edit here. Times are 24-hour decimals
+   (15.5 = 3:30pm). The timeline and the table both update.
+   ================================================================ */
+const CLASSES = [
+  { day:"Saturday", start:16,   end:17,   name:"Intermediate Bhangra",  tag:"",              who:"Dancers ready to build on the basics", color:"#2f5bea" },
+  { day:"Saturday", start:17,   end:18,   name:"Competitive Bhangra",   tag:"Live",          who:"Competitive team", color:"#c8156d" },
+  { day:"Saturday", start:18,   end:19,   name:"Competitive Bhangra",   tag:"Music",         who:"Competitive team", color:"#7a0f2e" },
+  { day:"Sunday",   start:15.5, end:16.5, name:"Dhol",                  tag:"",              who:"Dhol students", color:"#178a4a" },
+  { day:"Sunday",   start:16,   end:17,   name:"Beginner Bhangra",      tag:"Age 4 to 7",    who:"Kids age 4 to 7", color:"#e8650f" }
+];
+const DAYS = [{d:"Saturday", cls:"sat"}, {d:"Sunday", cls:"sun"}];
+const PX = 110; /* pixels per hour */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = t => { const h = Math.floor(t), m = Math.round((t - h) * 60), h12 = ((h + 11) % 12) + 1; return h12 + (m ? ":" + String(m).padStart(2, "0") : "") + (h < 12 ? "am" : "pm"); };
+const range = c => `${fmt(c.start)} to ${fmt(c.end)}`;
+const label = c => c.name + (c.tag && c.tag.startsWith("Age") ? "" : c.tag ? ` (${c.tag})` : "");
+
+document.getElementById("week").innerHTML = DAYS.map(({d, cls}) => {
+  const list = CLASSES.filter(c => c.day === d).sort((a, b) => a.start - b.start);
+  if (!list.length) return "";
+  const t0 = Math.floor(Math.min(...list.map(c => c.start))), t1 = Math.ceil(Math.max(...list.map(c => c.end)));
+  /* put overlapping classes side by side */
+  const lanes = [];
+  list.forEach(c => { let i = lanes.findIndex(end => end <= c.start); if (i < 0) { i = lanes.length; lanes.push(0); } lanes[i] = c.end; c.lane = i; });
+  const n = lanes.length;
+  let hrs = "";
+  for (let t = t0; t <= t1; t++) hrs += `<div class="hr" style="top:${(t - t0) * PX}px"><span>${fmt(t)}</span></div>`;
+  const blocks = list.map(c => {
+    const overlap = list.some(o => o !== c && o.start < c.end && c.start < o.end);
+    const w = overlap ? 100 / n : 100, l = overlap ? c.lane * w : 0;
+    return `<div class="blk" style="top:${(c.start - t0) * PX + 3}px;height:${(c.end - c.start) * PX - 6}px;left:calc(${l}% + ${l ? 4 : 0}px);width:calc(${w}% - ${overlap ? 4 : 0}px);background:${esc(c.color)}">
+      <b>${esc(c.name)}</b><span>${range(c)}</span>${c.tag ? `<em>${esc(c.tag)}</em>` : ""}</div>`;
+  }).join("");
+  return `<div class="day ${cls}"><h2>${d}<small>${list.length} classes</small></h2><div class="dtl" style="height:${(t1 - t0) * PX}px">${hrs}${blocks}</div></div>`;
+}).join("");
+
+document.getElementById("rows").innerHTML = CLASSES.map(c => `<tr>
+  <td data-l="Class"><span class="dot" style="background:${esc(c.color)}"></span>${esc(label(c))}</td>
+  <td data-l="Day">${esc(c.day)}</td><td data-l="Time">${range(c)}</td><td data-l="For">${esc(c.who)}</td></tr>`).join("");
+}
+</script>

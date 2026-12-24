@@ -1,0 +1,94 @@
+/* Rhythm Punjab Folk Arts Academy — V3 minimal with phulkari colours */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --bg2:#fbf7f2; --panel:#ffffff; --line:#eee4da;
+  --ink:#2a0611; --soft:#6b5a5e;
+  --maroon:#7a0f2e; --gold:#c08a10; --gold2:#a87508; --red:#c8156d; --red2:#a8105a;
+  --pink:#c8156d; --orange:#e8650f; --green:#178a4a; --blue:#2f5bea; --purple:#8e2bd6;
+  --head:"Rozha One",Georgia,serif; --body:"Mukta Mahee","Mukta",system-ui,sans-serif;
+  --shadow:0 14px 34px rgba(42,6,17,.07);
+  --strip:linear-gradient(90deg,#c8156d 0 20%,#e8650f 20% 40%,#e0a91a 40% 60%,#178a4a 60% 80%,#2f5bea 80%);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:124px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.1;margin:0 0 .45em;color:var(--ink)}
+h1{font-size:clamp(36px,5.6vw,58px)} h2{font-size:clamp(30px,4vw,44px)} h3{font-size:24px}
+p{margin:0 0 1em} a{color:var(--maroon)}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.gold{color:var(--gold)} .red{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:999px;font:700 17px var(--body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--pink);color:#fff}.btn-red:hover{background:var(--red2)}
+.btn-gold{background:var(--maroon);color:#fff}.btn-gold:hover{background:#5e0a23}
+.btn-line{border-color:var(--maroon);color:var(--maroon);background:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Header: logo centred, nav split either side, thin phulkari-colour strip */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.site-head::before{content:"";display:block;height:4px;background:var(--strip)}
+.head-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:26px;max-width:1240px;margin:0 auto;padding:8px 20px}
+.head-in nav{display:flex;gap:24px;align-items:center}
+.head-in nav.l{justify-content:flex-end}
+.head-in nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.head-in nav a:hover,.head-in nav a[aria-current]{border-color:var(--pink);color:var(--maroon)}
+.head-in nav a.pay{color:#fff;background:var(--pink);border-radius:999px;padding:9px 20px;border:0}
+.head-in nav a.pay:hover{background:var(--red2);color:#fff}
+.brand img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.menu-btn{display:none;background:none;border:1.5px solid var(--maroon);color:var(--maroon);border-radius:10px;width:48px;height:48px;font-size:22px;cursor:pointer}
+.mobile-nav{display:none}
+@media(max-width:1000px){
+  .head-in{grid-template-columns:48px 1fr 48px}
+  .head-in nav{display:none}
+  .brand{justify-self:center;grid-column:2;grid-row:1}
+  .brand img{width:72px;height:72px}
+  .menu-btn{display:block;grid-column:3;grid-row:1}
+  .mobile-nav.open{display:flex;flex-direction:column;padding:6px 20px 16px}
+  .mobile-nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:13px 0;border-bottom:1px solid var(--line);text-align:center}
+  .mobile-nav a[aria-current]{color:var(--pink)}
+}
+
+/* Inner page hero */
+.page-hero{text-align:center;padding:76px 20px 60px;background:var(--bg2)}
+.page-hero h1{max-width:880px;margin-inline:auto}
+.page-hero p{color:var(--soft);max-width:640px;margin:0 auto;font-size:19px}
+.kicker{font-family:var(--body);color:var(--pink);font-weight:700;font-size:15px;margin-bottom:10px}
+
+section{padding:80px 0}
+.band{background:var(--bg2)}
+.band-red{background:var(--maroon);color:#fff}
+.band-red h2,.band-red .mission{color:#fff}
+.band-red .btn-gold{background:#fff;color:var(--maroon)}
+.grid{display:grid;gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.card h3{color:var(--ink)}
+.center{text-align:center}
+.lead{font-size:19px;color:var(--soft);max-width:720px}
+.center .lead{margin-inline:auto}
+.tilt{transition:transform .25s ease}
+
+/* Footer */
+.site-foot{background:#1c040c;color:#f3e6e0;padding:0 0 26px;text-align:center}
+.site-foot::before{content:"";display:block;height:4px;background:var(--strip);margin-bottom:56px}
+.site-foot img{width:104px;height:104px;border-radius:50%;margin:0 auto 14px;border:2px solid var(--gold)}
+.site-foot .motto{font-family:var(--head);font-size:24px;color:#fff;margin-bottom:18px}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-bottom:20px}
+.foot-links a{color:#f3e6e0;text-decoration:none}
+.foot-links a:hover{color:#f2c14e}
+.site-foot a{color:#f2c14e}
+.social{display:flex;justify-content:center;gap:14px;margin-bottom:20px}
+.social a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid #6a3443;color:#f2c14e}
+.social a:hover{background:#f2c14e;color:#1c040c}
+.social svg{width:22px;height:22px;fill:currentColor}
+.site-foot small{color:#b9a1a6;font-size:14px}
+.contact-line{color:#e0cdd0;margin-bottom:16px}
+
+/* Forms */
+label{display:block;font-weight:700;margin-bottom:6px;font-size:16px}
+input,select,textarea{width:100%;font:16px var(--body);color:var(--ink);background:#fff;border:1px solid #dccbc2;border-radius:12px;padding:12px 14px;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pink);border-color:var(--pink)}
+.field{margin-bottom:16px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 16px}
+.note{font-size:14px;color:var(--soft)}

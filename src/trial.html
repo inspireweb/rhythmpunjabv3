@@ -1,0 +1,120 @@
+title: Book a Trial Class | Rhythm Punjab Folk Arts Academy
+desc: Trial class booking form for a Punjabi folk arts academy in Edmonton. Parents enter their child's age, their name and phone number and choose a preferred weekend class: Saturday 4pm, Sunday 4pm or the Saturday 6pm competitive team. Minimal white form with phulkari colour accents.
+forms: yes
+---
+<style>
+.trial{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:start}
+@media(max-width:900px){.trial{grid-template-columns:1fr}}
+.trial form{border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow);background:#fff}
+fieldset{border:0;padding:0;margin:0 0 8px}
+legend{font-weight:700;font-size:16px;margin-bottom:10px;padding:0}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 10px;cursor:pointer;font-weight:400}
+.opt:hover{border-color:#d9b9c4}
+.opt input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--pink)}
+.opt b{display:block;font-size:18px}
+.opt small{color:var(--soft);font-size:15px}
+.opt:has(input:checked){border-color:var(--pink);background:#fdf3f7}
+.opt.comp:has(input:checked){border-color:var(--maroon);background:#fbf1f3}
+.warn{display:grid;grid-template-columns:auto 1fr;gap:12px;background:#fff8e6;border:1px solid #f0d58a;border-radius:14px;padding:14px 16px;margin:4px 0 20px;font-size:15px;line-height:1.5}
+.warn::before{content:"!";width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;display:grid;place-items:center}
+.done{display:none;text-align:center;padding:20px 0}
+.done.show{display:block}
+.done h3{font-size:30px;color:var(--green)}
+.err{color:#b00020;font-weight:700;font-size:15px;min-height:1.4em;margin:10px 0 0}
+.side{display:grid;gap:18px}
+.side img{border-radius:22px;width:100%;aspect-ratio:4/3;object-fit:cover;border-top:5px solid var(--orange)}
+.side .card h3{font-size:22px}
+.side ol{padding-left:20px;margin:0;color:var(--soft)}
+.side li{margin-bottom:6px}
+</style>
+<div class="page-hero">
+  <div class="kicker">Trial class</div>
+  <h1>Book a trial class</h1>
+  <p>Tell us a little about your child and pick a class. We'll contact you to confirm.</p>
+</div>
+
+<section>
+  <div class="wrap trial">
+    <form id="trialForm" novalidate>
+      <div id="formBody">
+        <div class="row2">
+          <div class="field"><label for="tAge">Child's age</label><input id="tAge" name="child_age" type="number" inputmode="numeric" min="3" max="18" required></div>
+          <div class="field"><label for="tParent">Parent's name</label><input id="tParent" name="parent_name" autocomplete="name" required></div>
+        </div>
+        <div class="field"><label for="tPhone">Phone number</label><input id="tPhone" name="phone" type="tel" autocomplete="tel" required></div>
+
+        <fieldset>
+          <legend>Preferred class day</legend>
+          <label class="opt" for="tSat4"><input type="radio" name="preferred_class" id="tSat4" value="Saturday 4pm"><span><b>Saturday 4pm</b><small>Intermediate Bhangra</small></span></label>
+          <label class="opt" for="tSun4"><input type="radio" name="preferred_class" id="tSun4" value="Sunday 4pm"><span><b>Sunday 4pm</b><small>Beginner Bhangra, age 4 to 7</small></span></label>
+          <label class="opt comp" for="tSat6"><input type="radio" name="preferred_class" id="tSat6" value="Saturday 6pm competitive team"><span><b>Saturday 6pm, competitive team</b><small>Competitive Bhangra</small></span></label>
+        </fieldset>
+        <p class="warn">Only select competitive team if your child knows all the basic to intermediate steps and can compete across Canada. This is an investment.</p>
+
+        <button class="btn btn-red" type="submit" id="tSubmit" style="width:100%">Book my trial class</button>
+        <p class="err" id="tErr" role="alert"></p>
+      </div>
+      <div class="done" id="tDone" role="status">
+        <h3>Thank you!</h3>
+        <p id="tDoneMsg">Your trial class request has been sent. We'll contact you soon to confirm.</p>
+        <p class="note">Questions? Call or text 780-288-4002.</p>
+      </div>
+    </form>
+
+    <div class="side">
+      <img src="assets/photos/summer-camp.jpg" alt="Kids smiling in the studio at Summer Camp 2026" loading="lazy">
+      <div class="card">
+        <h3>How it works</h3>
+        <ol>
+          <li>Send this form with your preferred class.</li>
+          <li>We contact you to confirm a date.</li>
+          <li>Your child comes to the trial class at 337 Woodvale Road West NW.</li>
+          <li>Ready to join? Register and pay online.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+/* ================================================================
+   FORM DELIVERY — paste a Formspree form URL here, for example
+   "https://formspree.io/f/abcdwxyz", so requests arrive by email.
+   Left empty, the form opens the parent's email app instead.
+   ================================================================ */
+const FORM_ENDPOINT = "";
+const TO_EMAIL = "rhythmpunjabfolk@gmail.com";
+
+const $ = id => document.getElementById(id), form = $("trialForm"), err = $("tErr");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const age = $("tAge").value.trim(), parent = $("tParent").value.trim(), phone = $("tPhone").value.trim();
+  const pick = form.querySelector('input[name="preferred_class"]:checked');
+  const missing = [];
+  if (!age || +age < 3 || +age > 18) missing.push("your child's age");
+  if (!parent) missing.push("your name");
+  if (phone.replace(/\D/g, "").length < 10) missing.push("a phone number");
+  if (!pick) missing.push("a class day");
+  if (missing.length) { err.textContent = "Please add " + missing.join(", ") + "."; return; }
+  err.textContent = "";
+  const data = { child_age: age, parent_name: parent, phone, preferred_class: pick.value, _subject: "Trial class request: " + pick.value };
+  if (FORM_ENDPOINT) {
+    $("tSubmit").disabled = true; $("tSubmit").textContent = "Sending…";
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error(r.status);
+      form.reset(); $("formBody").hidden = true; $("tDone").classList.add("show");
+    } catch (x) {
+      err.textContent = "Sorry, that didn't send. Please call or text 780-288-4002.";
+    }
+    $("tSubmit").disabled = false; $("tSubmit").textContent = "Book my trial class";
+  } else {
+    const body = `Trial class request\n\nChild's age: ${age}\nParent's name: ${parent}\nPhone: ${phone}\nPreferred class: ${pick.value}`;
+    $("tDoneMsg").textContent = "Your email app should open with the request ready to send. If it doesn't, call or text 780-288-4002.";
+    $("formBody").hidden = true; $("tDone").classList.add("show");
+    location.href = "mailto:" + TO_EMAIL + "?subject=" + encodeURIComponent(data._subject) + "&body=" + encodeURIComponent(body);
+  }
+});
+}
+</script>
