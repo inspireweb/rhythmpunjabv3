@@ -30,7 +30,7 @@ img{max-width:100%;display:block}
 .site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .site-head::before{content:"";display:block;height:4px;background:var(--strip)}
 .head-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:26px;max-width:1240px;margin:0 auto;padding:8px 20px}
-.head-in nav{display:flex;gap:24px;align-items:center}
+.head-in nav{display:flex;gap:22px;align-items:center}
 .head-in nav.l{justify-content:flex-end}
 .head-in nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}
 .head-in nav a:hover,.head-in nav a[aria-current]{border-color:var(--pink);color:var(--maroon)}
@@ -39,7 +39,7 @@ img{max-width:100%;display:block}
 .brand img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
 .menu-btn{display:none;background:none;border:1.5px solid var(--maroon);color:var(--maroon);border-radius:10px;width:48px;height:48px;font-size:22px;cursor:pointer}
 .mobile-nav{display:none}
-@media(max-width:1000px){
+@media(max-width:1120px){
   .head-in{grid-template-columns:48px 1fr 48px}
   .head-in nav{display:none}
   .brand{justify-self:center;grid-column:2;grid-row:1}

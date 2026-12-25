@@ -1,0 +1,192 @@
+title: Pay Online | Rhythm Punjab Folk Arts Academy
+desc: Online payment page for a Punjabi folk arts academy. Parents choose Bhangra for one child ($60 plus GST) or two children ($100 plus GST) billed every 4 classes, or Dhol at $150 per child per month plus GST, enter their details, agree to the payment terms and continue to secure Stripe checkout. Minimal white design with phulkari colour accents.
+forms: yes
+---
+<style>
+.paygrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:start}
+@media(max-width:900px){.paygrid{grid-template-columns:1fr}.sum{position:static!important}}
+.step{border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:22px;background:#fff}
+.step h2{font-size:28px;display:flex;align-items:center;gap:12px}
+.step h2 i{font-style:normal;font:700 15px var(--body);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c)}
+.opts{display:grid;gap:12px}
+.opt{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;cursor:pointer;margin:0;font-weight:400}
+.opt:hover{border-color:#d9b9c4}
+.opt input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--pink)}
+.opt b{display:block;font-size:19px}
+.opt small{color:var(--soft);font-size:15px}
+.opt .pr{font-family:var(--head);font-size:30px;color:var(--maroon);text-align:right;line-height:1}
+.opt .pr em{display:block;font:600 13px var(--body);color:var(--soft);font-style:normal;margin-top:4px}
+.opt:has(input:checked){border-color:var(--pink);background:#fdf3f7}
+.opt .bar{position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.qty{display:none;align-items:center;gap:14px;margin:4px 0 0 4px}
+.qty.show{display:flex}
+.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);font-size:22px;cursor:pointer;line-height:1}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty output{font-family:var(--head);font-size:30px;min-width:1.2em;text-align:center}
+.terms{border:1px solid var(--line);border-radius:14px;padding:14px 20px;background:var(--bg2);font-size:15px;line-height:1.55}
+.terms ul{padding-left:18px;margin:0}
+.terms li{margin-bottom:6px}
+.agree{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin-top:16px;font-weight:600;cursor:pointer}
+.agree input{width:22px;height:22px;min-height:0;margin:3px 0 0;accent-color:var(--pink)}
+.sum{position:sticky;top:130px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.sum::before{content:"";display:block;height:5px;background:var(--strip)}
+.sum-in{padding:26px 28px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px}
+.total b{font-family:var(--head);font-weight:400;font-size:44px;color:var(--maroon);line-height:1}
+.every{color:var(--soft);font-size:15px;margin-bottom:18px}
+#payBtn{width:100%}
+#payBtn[aria-disabled=true]{opacity:.5}
+.msg{border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px;display:none}
+.msg.show{display:block}
+.msg.err{background:#fdecee;border:1px solid #e9a3b0}
+.msg.ok{background:#eef8f1;border:1px solid #9fd3b2}
+.secure{display:flex;gap:10px;align-items:center;color:var(--soft);font-size:14px;margin-top:14px}
+.secure svg{width:20px;height:20px;fill:var(--green);flex:none}
+.thanks{display:none;max-width:760px;margin:0 auto 30px;border-radius:18px;padding:22px 26px;background:#eef8f1;border:1px solid #9fd3b2;text-align:center}
+.thanks.show{display:block}
+.thanks h2{font-size:30px;color:var(--green);margin-bottom:6px}
+</style>
+<div class="page-hero">
+  <div class="kicker">Pay online</div>
+  <h1>Pay class fees</h1>
+  <p>Choose your class, add your details and pay securely by card. Payments repeat automatically, so you only do this once.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="thanks" id="thanks" role="status">
+      <h2>Thank you, payment received!</h2>
+      <p style="margin:0">A receipt is on its way to your email. See you in class.</p>
+    </div>
+    <div class="paygrid">
+      <form id="payForm" novalidate>
+        <div class="step" style="--c:var(--pink)">
+          <h2><i>1</i>Choose your class</h2>
+          <div class="opts" id="opts" role="radiogroup" aria-label="Class options"></div>
+          <div class="qty" id="qty">
+            <span>Number of Dhol students</span>
+            <button type="button" id="qMinus" aria-label="One fewer student">&minus;</button>
+            <output id="qOut" aria-live="polite">1</output>
+            <button type="button" id="qPlus" aria-label="One more student">+</button>
+          </div>
+        </div>
+
+        <div class="step" style="--c:var(--orange)">
+          <h2><i>2</i>Your details</h2>
+          <div class="field"><label for="students">Student name(s)</label><input id="students" name="students" autocomplete="off" placeholder="e.g. Simran, Arjun" required></div>
+          <div class="field"><label for="parent">Parent / guardian name</label><input id="parent" name="parent" autocomplete="name" required></div>
+          <div class="row2">
+            <div class="field"><label for="email">Email for receipts</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          </div>
+        </div>
+
+        <div class="step" style="--c:var(--green)">
+          <h2><i>3</i>Payment terms</h2>
+          <div class="terms">
+            <ul>
+              <li>Bhangra is charged today and then automatically every 4 classes (every 4 weeks). Dhol is charged today and then automatically every month.</li>
+              <li>To stop or change payments, contact us at least 7 days before your next billing date.</li>
+              <li>Fees are not refunded for missed classes. Classes cancelled by the academy are credited.</li>
+              <li>All prices are plus 5% GST. Payments are processed securely by Stripe.</li>
+            </ul>
+          </div>
+          <label class="agree" for="agree"><input type="checkbox" id="agree" name="agree"><span>I agree to the payment terms, including automatic repeat billing.</span></label>
+        </div>
+      </form>
+
+      <aside class="sum" aria-label="Payment summary">
+        <div class="sum-in">
+          <h2 style="font-size:28px">Summary</h2>
+          <div class="line"><span id="sumName">Choose a class</span><span id="sub">$0.00</span></div>
+          <div class="line"><span>GST (5%)</span><span id="gst">$0.00</span></div>
+          <div class="total"><span>Total</span><b id="tot">$0.00</b></div>
+          <div class="every" id="every">&nbsp;</div>
+          <a class="btn btn-red" id="payBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">Continue to secure payment</a>
+          <div class="msg" id="msg" role="status" aria-live="polite"></div>
+          <div class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 4 4v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V4l-8-3zm-1 15-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6z"/></svg>Secure payment by Stripe. We never see your card details.</div>
+          <p class="note" id="portalWrap" hidden style="margin:16px 0 0">Already paying? <a id="portal" href="#" target="_blank" rel="noopener">Update your card or cancel</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+/* ================================================================
+   PAYMENT OPTIONS & STRIPE LINKS — edit here.
+   price = before GST. link = the Stripe Payment Link
+   (https://buy.stripe.com/...) for that option.
+   PORTAL_LINK = Stripe customer portal login link (optional).
+   ================================================================ */
+const GST = 0.05;
+const OPTIONS = [
+  { id:"b1",   name:"Bhangra, 1 child",    note:"Billed every 4 classes", price:60,  perChild:false, every:"Charged today, then every 4 classes", color:"var(--pink)",   link:"" },
+  { id:"b2",   name:"Bhangra, 2 children", note:"Billed every 4 classes", price:100, perChild:false, every:"Charged today, then every 4 classes", color:"var(--orange)", link:"" },
+  { id:"dhol", name:"Dhol",                note:"Per child, billed monthly", price:150, perChild:true, every:"Charged today, then every month", color:"var(--green)",  link:"" }
+];
+const PORTAL_LINK = "";
+const MAX_DHOL = 4;
+
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toFixed(2);
+let qty = 1;
+
+$("opts").innerHTML = OPTIONS.map(o => `
+  <label class="opt" for="opt-${o.id}" style="--c:${o.color}"><span class="bar"></span>
+    <input type="radio" name="option" id="opt-${o.id}" value="${o.id}">
+    <span><b>${o.name}</b><small>${o.note}</small></span>
+    <span class="pr">$${o.price}<em>${o.perChild ? "per child + GST" : "+ GST"}</em></span>
+  </label>`).join("");
+
+if (PORTAL_LINK) { $("portal").href = PORTAL_LINK; $("portalWrap").hidden = false; }
+if (/[?&]paid=1/.test(location.search)) $("thanks").classList.add("show");
+
+const current = () => OPTIONS.find(o => $("opt-" + o.id).checked);
+
+function problems(){
+  const out = [];
+  if (!current()) out.push("choose a class");
+  if (!$("students").value.trim()) out.push("add the student name(s)");
+  if (!$("parent").value.trim()) out.push("add the parent's name");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim())) out.push("add a valid email");
+  if (!$("agree").checked) out.push("agree to the payment terms");
+  return out;
+}
+
+function update(){
+  const o = current();
+  $("qty").classList.toggle("show", !!(o && o.perChild));
+  $("qOut").textContent = qty; $("qMinus").disabled = qty <= 1; $("qPlus").disabled = qty >= MAX_DHOL;
+  const n = o && o.perChild ? qty : 1;
+  const sub = o ? o.price * n : 0, gst = Math.round(sub * GST * 100) / 100;
+  $("sumName").textContent = o ? (o.perChild ? `${o.name} × ${n}` : o.name) : "Choose a class";
+  $("sub").textContent = money(sub); $("gst").textContent = money(gst); $("tot").textContent = money(sub + gst);
+  $("every").textContent = o ? o.every : "\u00a0";
+  const ok = o && o.link && !problems().length;
+  $("payBtn").setAttribute("aria-disabled", ok ? "false" : "true");
+  if (ok) {
+    const u = new URL(o.link);
+    u.searchParams.set("prefilled_email", $("email").value.trim());
+    u.searchParams.set("client_reference_id", ($("students").value.trim() + "_" + o.id + (o.perChild ? "x" + n : "")).replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 200));
+    $("payBtn").href = u.toString();
+  } else $("payBtn").href = "#";
+}
+
+$("qMinus").addEventListener("click", () => { if (qty > 1) { qty--; update(); } });
+$("qPlus").addEventListener("click", () => { if (qty < MAX_DHOL) { qty++; update(); } });
+$("payForm").addEventListener("input", () => { $("msg").className = "msg"; update(); });
+$("payForm").addEventListener("change", update);
+$("payForm").addEventListener("submit", e => e.preventDefault());
+$("payBtn").addEventListener("click", e => {
+  const errs = problems(), o = current();
+  if (errs.length) { e.preventDefault(); $("msg").textContent = "Please " + errs.join(", ") + "."; $("msg").className = "msg show err"; return; }
+  if (!o.link) { e.preventDefault(); $("msg").textContent = "Online payment is being set up. Please call or text 780-288-4002 or email rhythmpunjabfolk@gmail.com to pay."; $("msg").className = "msg show err"; return; }
+  $("msg").textContent = o.perChild && qty > 1 ? `Opening secure checkout. Set the quantity to ${qty} on the Stripe page.` : "Opening secure Stripe checkout in a new tab…";
+  $("msg").className = "msg show ok";
+});
+update();
+}
+</script>

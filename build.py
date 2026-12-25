@@ -2,7 +2,7 @@
 from pathlib import Path
 
 PAGES = [("index.html", "Home"), ("about.html", "About"), ("programs.html", "Programs"), ("classes.html", "Classes"), ("trial.html", "Trial Class"),
-         ("fees.html", "Fees"), ("contact.html", "Contact")]
+         ("fees.html", "Fees"), ("pay.html", "Pay Online"), ("contact.html", "Contact")]
 IG = "https://www.instagram.com/rhythmpunjabfolk"
 FB = "https://www.facebook.com/p/Rhythm-Punjab-Folk-Arts-Academy-61574737941746/"
 
@@ -13,7 +13,7 @@ FB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.2c0-.8.2-
 def head(title, desc, active):
     def link(f, n):
         cur = ' aria-current="page"' if f == active else ""
-        cls = ' class="pay"' if f == "trial.html" else ""
+        cls = ' class="pay"' if f == "pay.html" else ""
         return f'<a href="{f}"{cur}{cls}>{n}</a>'
     left = "".join(link(f, n) for f, n in PAGES[:4])
     right = "".join(link(f, n) for f, n in PAGES[4:])
@@ -83,10 +83,10 @@ for f, _ in PAGES:
 # ---- Single-page version for the Claude artifact preview (hash routing) ----
 import re
 NAMES = {"index.html": "home", "about.html": "about", "programs.html": "programs",
-         "classes.html": "classes", "trial.html": "trial", "fees.html": "fees", "contact.html": "contact"}
+         "classes.html": "classes", "trial.html": "trial", "fees.html": "fees", "pay.html": "pay", "contact.html": "contact"}
 
 def relink(html):
-    return re.sub(r'href="(index|about|programs|classes|trial|fees|contact)\.html(#[\w-]+)?"',
+    return re.sub(r'href="(index|about|programs|classes|trial|fees|pay|contact)\.html(#[\w-]+)?"',
                   lambda m: f'href="#{NAMES[m.group(1) + ".html"]}"', html)
 
 pages_html, titles = [], {}
@@ -96,7 +96,7 @@ for f, _ in PAGES:
     titles[NAMES[f]] = m["title"]
     pages_html.append(f"<div class=\"page\" id=\"page-{NAMES[f]}\" data-title=\"{m['title']}\">\n{relink(body)}\n</div>")
 
-spa = head(titles["home"], "Seven-page website for a Punjabi folk arts academy in Edmonton teaching Bhangra and Dhol, with home, about, programs, class schedule, trial class booking, fee payment through Stripe and contact pages. Minimal white design with phulkari colour accents, a trial class booking form and a fee calculator that adds the total per child with GST, with the crest logo centred in the header. Dance school website.", "index.html")
+spa = head(titles["home"], "Eight-page website for a Punjabi folk arts academy in Edmonton teaching Bhangra and Dhol, with home, about, programs, class schedule, trial class booking, fees and online payment through Stripe and contact pages. Minimal white design with phulkari colour accents, a trial class booking form and a fee calculator that adds the total per child with GST, with the crest logo centred in the header. Dance school website.", "index.html")
 spa = relink(spa) + "\n".join(pages_html) + relink(FOOT)
 spa += """<style>.page{display:none}.page.on{display:block}</style>
 <script>
