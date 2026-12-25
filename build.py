@@ -2,7 +2,7 @@
 from pathlib import Path
 
 PAGES = [("index.html", "Home"), ("about.html", "About"), ("programs.html", "Programs"), ("classes.html", "Classes"), ("trial.html", "Trial Class"),
-         ("fees.html", "Pay Fees"), ("contact.html", "Contact")]
+         ("fees.html", "Fees"), ("contact.html", "Contact")]
 IG = "https://www.instagram.com/rhythmpunjabfolk"
 FB = "https://www.facebook.com/p/Rhythm-Punjab-Folk-Arts-Academy-61574737941746/"
 
@@ -13,7 +13,7 @@ FB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.2c0-.8.2-
 def head(title, desc, active):
     def link(f, n):
         cur = ' aria-current="page"' if f == active else ""
-        cls = ' class="pay"' if f == "fees.html" else ""
+        cls = ' class="pay"' if f == "trial.html" else ""
         return f'<a href="{f}"{cur}{cls}>{n}</a>'
     left = "".join(link(f, n) for f, n in PAGES[:4])
     right = "".join(link(f, n) for f, n in PAGES[4:])

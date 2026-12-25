@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Register & Pay Fees | Rhythm Punjab Folk Arts Academy</title>
-<meta name="claude:search" content="Registration and fee payment page for a Punjabi folk arts academy. Parents add each child and the total updates with family pricing of $60 for one child, $110 for two and $45 each for three or more, plus 5% GST, billed automatically every 4 classes through Stripe. Includes payment terms to accept. Minimal white design with phulkari colour accents.">
+<title>Fees | Rhythm Punjab Folk Arts Academy</title>
+<meta name="claude:search" content="Fees page for a Punjabi folk arts academy in Edmonton listing class rates: Bhangra at $60 per 4 classes for one child, $110 for two and $45 each for three or more, and Dhol at $150 per month, plus GST, with billing information and payment terms. Minimal white design with phulkari colour accents.">
 <meta name="description" content="Rhythm Punjab Folk Arts Academy teaches traditional Bhangra and Dhol in Edmonton, Alberta. Led by Head Coach Gurmandeep Heera.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,200 +16,91 @@
   <div class="head-in">
     <nav class="l" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="classes.html">Classes</a></nav>
     <a class="brand" href="index.html" aria-label="Rhythm Punjab Folk Arts Academy home"><img src="assets/logo-sm.jpg" alt="Rhythm Punjab Folk Arts Academy logo"></a>
-    <nav class="r" aria-label="More"><a href="trial.html">Trial Class</a><a href="fees.html" aria-current="page" class="pay">Pay Fees</a><a href="contact.html">Contact</a></nav>
+    <nav class="r" aria-label="More"><a href="trial.html" class="pay">Trial Class</a><a href="fees.html" aria-current="page">Fees</a><a href="contact.html">Contact</a></nav>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">&#9776;</button>
   </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile"><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="classes.html">Classes</a><a href="trial.html">Trial Class</a><a href="fees.html" aria-current="page">Pay Fees</a><a href="contact.html">Contact</a></nav>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile"><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="classes.html">Classes</a><a href="trial.html">Trial Class</a><a href="fees.html" aria-current="page">Fees</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 <style>
-.paygrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:start}
-@media(max-width:900px){.paygrid{grid-template-columns:1fr}.sum{position:static!important}}
-.step{border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:22px;background:#fff}
-.step h2{font-size:28px;display:flex;align-items:center;gap:12px}
-.step h2 i{font-style:normal;font:700 15px var(--body);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c)}
-.count{display:flex;align-items:center;gap:16px;margin:6px 0 20px}
-.count button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);font-size:24px;cursor:pointer;line-height:1}
-.count button:disabled{opacity:.35;cursor:default}
-.count output{font-family:var(--head);font-size:40px;min-width:1.4em;text-align:center}
-.count span{color:var(--soft)}
-.kid{display:grid;grid-template-columns:2.2em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin-bottom:10px}
-.kid .n{width:2em;height:2em;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
-.terms{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--bg2);font-size:15px;line-height:1.55}
-.terms h3{font-size:19px;margin-bottom:8px}
-.terms ul{padding-left:18px;margin:0}
-.terms li{margin-bottom:8px}
-.agree{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin-top:16px;font-weight:600;cursor:pointer}
-.agree input{width:22px;height:22px;min-height:0;margin:3px 0 0;accent-color:var(--pink)}
-.sum{position:sticky;top:130px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
-.sum::before{content:"";display:block;height:5px;background:var(--strip)}
-.sum-in{padding:26px 28px}
-.tiers{display:grid;gap:6px;margin:4px 0 20px}
-.tiers div{display:flex;justify-content:space-between;border-radius:10px;padding:8px 12px;color:var(--soft)}
-.tiers div.on{background:#fdf3f7;color:var(--ink);font-weight:700;outline:1.5px solid var(--pink)}
-.line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
-.total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px}
-.total b{font-family:var(--head);font-weight:400;font-size:44px;color:var(--maroon);line-height:1}
-.every{color:var(--soft);font-size:15px;margin-bottom:18px}
-#payBtn{width:100%}
-#payBtn[aria-disabled=true]{opacity:.5}
-.msg{border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px;display:none}
-.msg.show{display:block}
-.msg.err{background:#fdecee;border:1px solid #e9a3b0}
-.msg.ok{background:#eef8f1;border:1px solid #9fd3b2}
-.secure{display:flex;gap:10px;align-items:center;color:var(--soft);font-size:14px;margin-top:14px}
-.secure svg{width:20px;height:20px;fill:var(--green);flex:none}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:26px}
+.rate{border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.rate::before{content:"";display:block;height:5px;background:var(--c)}
+.rate-in{padding:30px}
+.rate .pa{color:var(--c);font-weight:700}
+.rate h2{font-size:34px;margin-bottom:4px}
+.rate .per{color:var(--soft);margin-bottom:18px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{font-family:var(--head);font-weight:400;font-size:32px;color:var(--maroon);white-space:nowrap}
+.row b small{font:600 15px var(--body);color:var(--soft)}
+.big{font-family:var(--head);font-size:64px;line-height:1;color:var(--maroon);margin:8px 0 6px}
+.big small{font:600 18px var(--body);color:var(--soft)}
+.gst{text-align:center;color:var(--soft);margin:22px 0 0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:30px}
+.info div{border-left:4px solid var(--c);padding:4px 0 4px 18px}
+.info h3{font-size:22px}
+.info p{color:var(--soft);margin:0}
+.terms{max-width:820px;margin:0 auto}
+.terms li{margin-bottom:10px}
 </style>
 <div class="page-hero">
-  <div class="kicker">Register &amp; pay</div>
+  <div class="kicker">Fees</div>
   <h1>Class fees</h1>
-  <p>Add each child you're registering. Family pricing is applied automatically.</p>
+  <p>Simple pricing for Bhangra and Dhol classes.</p>
 </div>
 
 <section>
-  <div class="wrap paygrid">
-    <form id="payForm" novalidate>
-      <div class="step" style="--c:var(--pink)">
-        <h2><i>1</i>Your children</h2>
-        <div class="count">
-          <button type="button" id="minus" aria-label="Remove a child">&minus;</button>
-          <output id="kidCount" aria-live="polite">1</output>
-          <button type="button" id="plus" aria-label="Add a child">+</button>
-          <span id="kidWord">child</span>
-        </div>
-        <div id="kids"></div>
-      </div>
-
-      <div class="step" style="--c:var(--orange)">
-        <h2><i>2</i>Parent details</h2>
-        <div class="field"><label for="parent">Parent / guardian name</label><input id="parent" name="parent" autocomplete="name" required></div>
-        <div class="row2">
-          <div class="field"><label for="email">Email for receipts</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+  <div class="wrap">
+    <div class="rates">
+      <div class="rate" style="--c:var(--pink)">
+        <div class="rate-in">
+          <div class="pa" lang="pa">ਭੰਗੜਾ</div>
+          <h2>Bhangra</h2>
+          <div class="per">Family pricing, per 4 classes</div>
+          <div class="row"><span>1 child</span><b>$60</b></div>
+          <div class="row"><span>2 children</span><b>$110</b></div>
+          <div class="row"><span>3 or more children</span><b>$45 <small>each</small></b></div>
         </div>
       </div>
-
-      <div class="step" style="--c:var(--green)">
-        <h2><i>3</i>Payment terms</h2>
-        <div class="terms" tabindex="0" aria-label="Payment terms">
-          <h3>Payment terms</h3>
-          <ul>
-            <li><strong>Billing every 4 classes.</strong> Fees are paid in advance for each block of 4 classes. Your card is charged today for the first block, then automatically every 4 weeks (every 4 classes) until you cancel.</li>
-            <li><strong>Family pricing.</strong> $60 for 1 child, $110 for 2 children, and $45 per child for 3 or more children, plus 5% GST.</li>
-            <li><strong>Cancelling or changing.</strong> To stop or change your payments, contact us at least 7 days before your next billing date at 780-288-4002 or rhythmpunjabfolk@gmail.com.</li>
-            <li><strong>Missed classes.</strong> Fees are not refunded for classes your child misses. Classes cancelled by the academy will be credited to your next block.</li>
-            <li><strong>Fee changes.</strong> We will give at least 30 days' notice before any change to fees.</li>
-            <li><strong>Secure payment.</strong> Payments are processed by Stripe. We never see or store your card details.</li>
-          </ul>
+      <div class="rate" style="--c:var(--green)">
+        <div class="rate-in">
+          <div class="pa" lang="pa">ਢੋਲ</div>
+          <h2>Dhol</h2>
+          <div class="per">Monthly classes</div>
+          <div class="big">$150 <small>per month</small></div>
+          <p style="color:var(--soft);margin:14px 0 0">Sundays 3:30 to 4:30pm. Learn traditional Punjabi rhythms on the dhol.</p>
         </div>
-        <label class="agree" for="agree"><input type="checkbox" id="agree" name="agree"><span>I have read and agree to the payment terms, including automatic billing every 4 classes.</span></label>
       </div>
-    </form>
+    </div>
+    <p class="gst">All fees are plus 5% GST.</p>
 
-    <aside class="sum" aria-label="Order summary">
-      <div class="sum-in">
-        <h2 style="font-size:28px">Summary</h2>
-        <div class="tiers" id="tiers"></div>
-        <div class="line"><span>Tuition, 4 classes</span><span id="sub">$60.00</span></div>
-        <div class="line"><span>GST (5%)</span><span id="gst">$3.00</span></div>
-        <div class="total"><span>Total</span><b id="tot">$63.00</b></div>
-        <div class="every">Charged today, then every 4 classes</div>
-        <a class="btn btn-red" id="payBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">Continue to secure payment</a>
-        <div class="msg" id="msg" role="status" aria-live="polite"></div>
-        <div class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 4 4v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V4l-8-3zm-1 15-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6z"/></svg>Secure payment by Stripe</div>
-      </div>
-    </aside>
+    <div class="info">
+      <div style="--c:var(--pink)"><h3>Billing</h3><p>Bhangra is billed every 4 classes and Dhol is billed monthly.</p></div>
+      <div style="--c:var(--orange)"><h3>Try first</h3><p>Not sure which class fits? Book a trial class before you register.</p></div>
+      <div style="--c:var(--green)"><h3>Register</h3><p>Call or text 780-288-4002 or email rhythmpunjabfolk@gmail.com to register.</p></div>
+    </div>
+    <p class="center" style="margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-red" href="trial.html">Book a trial class</a><a class="btn btn-line" href="contact.html">Contact us</a></p>
   </div>
 </section>
 
-<script>
-{
-/* ================================================================
-   PRICING & STRIPE — edit here.
-   tuition(n) gives the price for n children per 4 classes (before GST).
-   STRIPE_LINKS: one Stripe Payment Link per number of children.
-   In Stripe, make each a recurring price billed "every 4 weeks"
-   for the total INCLUDING GST (e.g. 1 child = $63.00), or turn on
-   Stripe Tax. Paste each https://buy.stripe.com/... link below.
-   ================================================================ */
-const GST = 0.05;
-const MAX_KIDS = 6;
-const tuition = n => n === 1 ? 60 : n === 2 ? 110 : 45 * n;
-const STRIPE_LINKS = { 1:"", 2:"", 3:"", 4:"", 5:"", 6:"" };
-
-const $ = id => document.getElementById(id);
-const colors = ["var(--pink)","var(--orange)","var(--green)","var(--blue)","var(--purple)","var(--gold)"];
-const money = n => "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let n = 1;
-const names = {};
-
-function drawKids(){
-  /* keep typed names when the count changes */
-  $("kids").querySelectorAll("input").forEach(i => names[i.id] = i.value);
-  let h = "";
-  for (let i = 1; i <= n; i++) {
-    h += `<div class="kid"><span class="n" style="background:${colors[(i - 1) % colors.length]}">${i}</span>
-      <div><label for="kid${i}" class="note" style="margin:0 0 2px">Child ${i} name</label><input id="kid${i}" autocomplete="off" value="${esc(names["kid" + i] || "")}"></div>
-      <div><label for="kidAge${i}" class="note" style="margin:0 0 2px">Age</label><input id="kidAge${i}" type="number" inputmode="numeric" min="3" max="18" value="${esc(names["kidAge" + i] || "")}"></div></div>`;
-  }
-  $("kids").innerHTML = h;
-}
-
-function drawTiers(){
-  const rows = [["1 child", "$60"], ["2 children", "$110"], ["3 or more children", "$45 each"]];
-  const on = n >= 3 ? 2 : n - 1;
-  $("tiers").innerHTML = rows.map((r, i) => `<div class="${i === on ? "on" : ""}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
-}
-
-function problems(){
-  const out = [];
-  for (let i = 1; i <= n; i++) if (!$("kid" + i).value.trim()) { out.push("add each child's name"); break; }
-  if (!$("parent").value.trim()) out.push("add the parent's name");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim())) out.push("add a valid email");
-  if (!$("agree").checked) out.push("agree to the payment terms");
-  return out;
-}
-
-function update(){
-  $("kidCount").textContent = n;
-  $("kidWord").textContent = n === 1 ? "child" : "children";
-  $("minus").disabled = n <= 1; $("plus").disabled = n >= MAX_KIDS;
-  const sub = tuition(n), gst = Math.round(sub * GST * 100) / 100, tot = sub + gst;
-  $("sub").textContent = money(sub); $("gst").textContent = money(gst); $("tot").textContent = money(tot);
-  drawTiers();
-  const link = STRIPE_LINKS[n], ok = !problems().length && link;
-  $("payBtn").setAttribute("aria-disabled", ok ? "false" : "true");
-  if (ok) {
-    const u = new URL(link);
-    u.searchParams.set("prefilled_email", $("email").value.trim());
-    const kids = Array.from({length: n}, (_, i) => $("kid" + (i + 1)).value.trim()).join("_");
-    u.searchParams.set("client_reference_id", (kids + "_" + n + "kids").replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 200));
-    $("payBtn").href = u.toString();
-  } else $("payBtn").href = "#";
-}
-
-$("plus").addEventListener("click", () => { if (n < MAX_KIDS) { n++; drawKids(); update(); } });
-$("minus").addEventListener("click", () => { if (n > 1) { n--; drawKids(); update(); } });
-$("payForm").addEventListener("input", () => { $("msg").className = "msg"; update(); });
-$("payForm").addEventListener("change", update);
-$("payForm").addEventListener("submit", e => e.preventDefault());
-$("payBtn").addEventListener("click", e => {
-  const errs = problems();
-  if (errs.length) { e.preventDefault(); $("msg").textContent = "Please " + errs.join(", ") + "."; $("msg").className = "msg show err"; return; }
-  if (!STRIPE_LINKS[n]) { e.preventDefault(); $("msg").textContent = "Online payment is being set up. Please call or text 780-288-4002 or email rhythmpunjabfolk@gmail.com to register."; $("msg").className = "msg show err"; return; }
-  $("msg").textContent = "Opening secure Stripe checkout in a new tab…"; $("msg").className = "msg show ok";
-});
-
-drawKids(); update();
-}
-</script>
+<section class="band">
+  <div class="wrap terms">
+    <h2 class="center">Payment terms</h2>
+    <ul>
+      <li><strong>Paid in advance.</strong> Bhangra fees are paid before each block of 4 classes. Dhol fees are paid before each month.</li>
+      <li><strong>Cancelling or changing.</strong> To stop or change your payments, contact us at least 7 days before your next billing date.</li>
+      <li><strong>Missed classes.</strong> Fees are not refunded for classes your child misses. Classes cancelled by the academy will be credited.</li>
+      <li><strong>Fee changes.</strong> We will give at least 30 days' notice before any change to fees.</li>
+    </ul>
+  </div>
+</section>
 </main>
 <footer class="site-foot">
   <div class="wrap">
     <img src="assets/logo-sm.jpg" alt="" width="120" height="120">
     <div class="motto">Dedication. Discipline. Dance.</div>
-    <div class="foot-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="classes.html">Classes</a><a href="trial.html">Trial Class</a><a href="fees.html">Pay Fees</a><a href="contact.html">Contact</a></div>
+    <div class="foot-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="classes.html">Classes</a><a href="trial.html">Trial Class</a><a href="fees.html">Fees</a><a href="contact.html">Contact</a></div>
     <div class="contact-line">337 Woodvale Road West NW, Edmonton, AB &middot; <a href="tel:+17802884002">(780) 288-4002</a> &middot; <a href="mailto:rhythmpunjabfolk@gmail.com">rhythmpunjabfolk@gmail.com</a></div>
     <div class="social">
       <a href="https://www.instagram.com/rhythmpunjabfolk" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.8a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>
@@ -223,6 +114,5 @@ drawKids(); update();
 b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.innerHTML=o?'&#10005;':'&#9776;'});
 document.getElementById('yr').textContent=new Date().getFullYear();}
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
