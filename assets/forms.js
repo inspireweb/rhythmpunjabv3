@@ -5,7 +5,7 @@
    that email address and paste it below. The key is safe to publish.
    Left empty, the forms open the visitor's email app instead.
    ================================================================ */
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "7da1ee96-8df6-4db5-ba18-e78626b58dc1";
 const FORM_TO_EMAIL = "rhythmpunjabfolk@gmail.com";
 
 /* Sends one form. Returns "sent", "failed" or "mailto" (no key set). */

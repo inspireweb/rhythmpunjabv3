@@ -264,11 +264,11 @@ Path("llms.txt").write_text(f"""# {NAME}
 
 # ---------- security + caching headers (Cloudflare static assets) ----------
 CSP = ("default-src 'self'; "
-       "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com; "
+       "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://static.cloudflareinsights.com; "
        "style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net; "
        "font-src 'self'; "
-       "connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net; "
+       "connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net; "
        "frame-src https://www.googletagmanager.com; "
        "form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests")
 Path("_headers").write_text((f"""/*
