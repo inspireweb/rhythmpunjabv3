@@ -1,0 +1,8 @@
+build.py
+src
+spa
+README.md
+.nojekyll
+__pycache__
+.git
+.github

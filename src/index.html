@@ -1,5 +1,7 @@
-title: Rhythm Punjab Folk Arts Academy | Bhangra & Dhol Classes in Edmonton
+title: Bhangra & Dhol Classes in Edmonton | Rhythm Punjab Folk Arts Academy
+description: Bhangra and Dhol classes for kids age 4+ in Edmonton. Weekend classes at 337 Woodvale Road West NW. Learn, perform and compete with Rhythm Punjab.
 desc: Home page of a Punjabi folk arts academy website teaching Bhangra and Dhol to kids in Edmonton. Minimal white layout with small phulkari colour accents and a full-width hero slideshow of performance photos, simple per-child fees, weekend class times and a button to book a trial class. Dance school landing page.
+preload: assets/photos/stage-iffa.webp
 ---
 <style>
 .hero{position:relative;height:clamp(560px,82vh,780px);overflow:hidden;background:#1c040c;color:#fff}
@@ -35,7 +37,7 @@ desc: Home page of a Punjabi folk arts academy website teaching Bhangra and Dhol
 @media(max-width:600px){.cap{display:none}.hero-bar{justify-content:center}.hero h1{font-size:34px}}
 </style>
 <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Photos from Rhythm Punjab" style="padding:0">
-  <div id="slides"></div>
+  <div id="slides"><div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 6"><img src="assets/photos/stage-iffa.webp" alt="1st Place, IFFA Dancefest 2026" style="object-position:50% 55%" fetchpriority="high" decoding="async"></div></div>
   <div class="hero-txt">
     <h1>Bhangra &amp; Dhol classes in Edmonton</h1>
     <div class="lpc"><span style="--c:#ff5aa8">Learn</span><span style="--c:#ff9a4a">Perform</span><span style="--c:#4fd38a">Compete</span></div>
@@ -76,8 +78,8 @@ desc: Home page of a Punjabi folk arts academy website teaching Bhangra and Dhol
     <h2>Two traditions, one rhythm</h2>
     <p class="lead">We don't just teach Punjabi folk dance. We teach life skills: teamwork, discipline, confidence and a strong connection to Punjabi culture.</p>
     <div class="teach">
-      <div class="tcard" style="--c:var(--pink)"><img src="assets/photos/class.jpg" alt="Students practising Bhangra in the studio" style="object-position:50% 70%"><div><div class="pa" lang="pa">ਭੰਗੜਾ</div><h3>Bhangra</h3><p>From a first class at age 4 to the competition team, including folk styles like Jhoomar and Dhamaal.</p><a href="programs.html">Bhangra programs &rarr;</a></div></div>
-      <div class="tcard" style="--c:var(--green)"><img src="assets/photos/dhol.jpg" alt="Dhol player with a traditional dhol" style="object-position:50% 65%"><div><div class="pa" lang="pa">ਢੋਲ</div><h3>Dhol</h3><p>Traditional Punjabi rhythms on the dhol, the drum that drives every Bhangra performance.</p><a href="programs.html">Dhol programs &rarr;</a></div></div>
+      <div class="tcard" style="--c:var(--pink)"><img src="assets/photos/class.webp" alt="Students practising Bhangra in the studio" style="object-position:50% 70%"><div><div class="pa" lang="pa">ਭੰਗੜਾ</div><h3>Bhangra</h3><p>From a first class at age 4 to the competition team, including folk styles like Jhoomar and Dhamaal.</p><a href="programs.html">Bhangra programs &rarr;</a></div></div>
+      <div class="tcard" style="--c:var(--green)"><img src="assets/photos/dhol.webp" alt="Dhol player with a traditional dhol" style="object-position:50% 65%"><div><div class="pa" lang="pa">ਢੋਲ</div><h3>Dhol</h3><p>Traditional Punjabi rhythms on the dhol, the drum that drives every Bhangra performance.</p><a href="programs.html">Dhol programs &rarr;</a></div></div>
     </div>
   </div>
 </section>
@@ -150,21 +152,29 @@ desc: Home page of a Punjabi folk arts academy website teaching Bhangra and Dhol
 /* ---------- Hero slideshow: edit photos and captions here ---------- */
 {
 const SLIDES = [
-  {src:"stage-iffa.jpg",    pos:"50% 55%", cap:"1st Place, IFFA Dancefest 2026"},
-  {src:"team-costumes.jpg", pos:"50% 62%", cap:"Team day in full costume"},
-  {src:"dancer-red.jpg",    pos:"50% 30%", cap:"Lati stage te"},
-  {src:"trophies.jpg",      pos:"50% 55%", cap:"So proud of our girls"},
-  {src:"girls-red.jpg",     pos:"50% 50%", cap:"Bhangra on stage"},
-  {src:"summer-camp.jpg",   pos:"50% 55%", cap:"Summer Camp 2026"}
+  {src:"stage-iffa.webp",    pos:"50% 55%", cap:"1st Place, IFFA Dancefest 2026"},
+  {src:"team-costumes.webp", pos:"50% 62%", cap:"Team day in full costume"},
+  {src:"dancer-red.webp",    pos:"50% 30%", cap:"Lati stage te"},
+  {src:"trophies.webp",      pos:"50% 55%", cap:"So proud of our girls"},
+  {src:"girls-red.webp",     pos:"50% 50%", cap:"Bhangra on stage"},
+  {src:"summer-camp.webp",   pos:"50% 55%", cap:"Summer Camp 2026"}
 ];
 const DOT_COLORS = ["#ff5aa8","#ff9a4a","#e0a91a","#4fd38a","#6f8dff","#c07bff"];
 const box = document.getElementById("slides"), dots = document.getElementById("dots"), cap = document.getElementById("cap");
-box.innerHTML = SLIDES.map((s, i) => `<div class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES.length}"><img src="assets/photos/${s.src}" alt="${s.cap}" style="object-position:${s.pos}" ${i ? 'loading="lazy"' : ""}></div>`).join("");
 dots.innerHTML = SLIDES.map((s, i) => `<button aria-label="Show photo ${i + 1}" style="--c:${DOT_COLORS[i % DOT_COLORS.length]}"></button>`).join("");
-const slides = [...box.children], dotBtns = [...dots.children];
+const dotBtns = [...dots.children];
+let slides = [...box.children], added = false;
+/* The first photo is in the HTML; the rest are added after the page has loaded, so they don't slow it down. */
+function addRest(){
+  if (added) return; added = true;
+  box.insertAdjacentHTML("beforeend", SLIDES.slice(1).map((s, k) => `<div class="slide" role="group" aria-roledescription="slide" aria-label="${k + 2} of ${SLIDES.length}"><img src="assets/photos/${s.src}" alt="${s.cap}" style="object-position:${s.pos}" decoding="async"></div>`).join(""));
+  slides = [...box.children];
+}
+if (document.readyState === "complete") setTimeout(addRest, 1500); else addEventListener("load", () => setTimeout(addRest, 1500));
 let cur = -1, timer = null, paused = false;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function show(i){
+  if (i !== 0) addRest();
   i = (i + SLIDES.length) % SLIDES.length; if (i === cur) return;
   slides.forEach((s, k) => s.classList.toggle("on", k === i));
   dotBtns.forEach((d, k) => d.setAttribute("aria-current", k === i));

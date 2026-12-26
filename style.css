@@ -1,10 +1,17 @@
 /* Rhythm Punjab Folk Arts Academy — V3 minimal with phulkari colours */
+@font-face{font-family:'Rozha One';font-style:normal;font-weight:400;font-display:optional;src:url(assets/fonts/rozha-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Mukta Mahee';font-style:normal;font-weight:400;font-display:optional;src:url(assets/fonts/mukta-mahee-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Mukta Mahee';font-style:normal;font-weight:400;font-display:optional;src:url(assets/fonts/mukta-mahee-gurmukhi-400-normal.woff2) format('woff2');unicode-range:U+0964-0965, U+0A01-0A76, U+200C-200D, U+20B9, U+25CC}
+@font-face{font-family:'Mukta Mahee';font-style:normal;font-weight:600;font-display:optional;src:url(assets/fonts/mukta-mahee-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Mukta Mahee';font-style:normal;font-weight:600;font-display:optional;src:url(assets/fonts/mukta-mahee-gurmukhi-600-normal.woff2) format('woff2');unicode-range:U+0964-0965, U+0A01-0A76, U+200C-200D, U+20B9, U+25CC}
+@font-face{font-family:'Mukta Mahee';font-style:normal;font-weight:700;font-display:optional;src:url(assets/fonts/mukta-mahee-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Mukta Mahee';font-style:normal;font-weight:700;font-display:optional;src:url(assets/fonts/mukta-mahee-gurmukhi-700-normal.woff2) format('woff2');unicode-range:U+0964-0965, U+0A01-0A76, U+200C-200D, U+20B9, U+25CC}
 :root{
   color-scheme:light;
   --bg:#ffffff; --bg2:#fbf7f2; --panel:#ffffff; --line:#eee4da;
   --ink:#2a0611; --soft:#6b5a5e;
-  --maroon:#7a0f2e; --gold:#c08a10; --gold2:#a87508; --red:#c8156d; --red2:#a8105a;
-  --pink:#c8156d; --orange:#e8650f; --green:#178a4a; --blue:#2f5bea; --purple:#8e2bd6;
+  --maroon:#7a0f2e; --gold:#c08a10; --gold2:#8a5f00; --red:#c8156d; --red2:#a8105a;
+  --pink:#c8156d; --orange:#c2410c; --green:#137a40; --blue:#2f5bea; --purple:#8e2bd6;
   --head:"Rozha One",Georgia,serif; --body:"Mukta Mahee","Mukta",system-ui,sans-serif;
   --shadow:0 14px 34px rgba(42,6,17,.07);
   --strip:linear-gradient(90deg,#c8156d 0 20%,#e8650f 20% 40%,#e0a91a 40% 60%,#178a4a 60% 80%,#2f5bea 80%);
@@ -15,9 +22,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);o
 h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.1;margin:0 0 .45em;color:var(--ink)}
 h1{font-size:clamp(36px,5.6vw,58px)} h2{font-size:clamp(30px,4vw,44px)} h3{font-size:24px}
 p{margin:0 0 1em} a{color:var(--maroon)}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--maroon);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+address{font-style:normal}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-.gold{color:var(--gold)} .red{color:var(--red)}
+.gold{color:var(--gold2)} .red{color:var(--red)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:999px;font:700 17px var(--body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn-red{background:var(--pink);color:#fff}.btn-red:hover{background:var(--red2)}
@@ -82,7 +92,8 @@ section{padding:80px 0}
 .social a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid #6a3443;color:#f2c14e}
 .social a:hover{background:#f2c14e;color:#1c040c}
 .social svg{width:22px;height:22px;fill:currentColor}
-.site-foot small{color:#b9a1a6;font-size:14px}
+.site-foot small{display:block;color:#c9b3b8;font-size:14px;margin-top:6px}
+.site-foot .credit a{color:#f2c14e}
 .contact-line{color:#e0cdd0;margin-bottom:16px}
 
 /* Forms */

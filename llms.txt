@@ -1,0 +1,34 @@
+# Rhythm Punjab Folk Arts Academy
+
+> Bhangra and Dhol classes for kids age 4 and up in Edmonton, Alberta, Canada. Founded April 4, 2025 and led by Head Coach Gurmandeep Heera, who has taught Bhangra since 2006 and competed since 2008, teaching more than 1,000 students.
+
+## Key facts
+- Location: 337 Woodvale Road West NW, Edmonton, AB (weekend classes)
+- Phone / text: 780-288-4002
+- Email: rhythmpunjabfolk@gmail.com
+- Instagram: https://www.instagram.com/rhythmpunjabfolk
+- Facebook: https://www.facebook.com/p/Rhythm-Punjab-Folk-Arts-Academy-61574737941746/
+- Teaches: Bhangra (beginner, intermediate, competitive team) and Dhol; folk styles include Jhoomar and Dhamaal
+- Achievement: 1st Place, India Film Festival of Alberta (IFFA) Dancefest 2026
+
+## Class schedule
+- Saturday 4 to 5pm: Intermediate Bhangra
+- Saturday 5 to 6pm: Competitive Bhangra (Live)
+- Saturday 6 to 7pm: Competitive Bhangra (Music)
+- Sunday 3:30 to 4:30pm: Dhol
+- Sunday 4 to 5pm: Beginner Bhangra, age 4 to 7
+
+## Fees (plus 5% GST)
+- Bhangra, 1 child: $60 per 4 classes
+- Bhangra, 2 children: $100 per 4 classes
+- Dhol: $150 per child per month
+
+## Pages
+- [Home](https://rhythmpunjabfolk.ca/): overview, highlights, fees and class times
+- [About](https://rhythmpunjabfolk.ca/about): academy story, mission and Head Coach
+- [Programs](https://rhythmpunjabfolk.ca/programs): Bhangra and Dhol programs by level
+- [Classes](https://rhythmpunjabfolk.ca/classes): weekly class schedule
+- [Trial Class](https://rhythmpunjabfolk.ca/trial): book a trial class
+- [Fees](https://rhythmpunjabfolk.ca/fees): class fees and payment terms
+- [Pay Online](https://rhythmpunjabfolk.ca/pay): pay fees by card through Stripe
+- [Contact](https://rhythmpunjabfolk.ca/contact): phone, email, social links and enquiry form

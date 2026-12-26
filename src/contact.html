@@ -1,4 +1,5 @@
-title: Contact | Rhythm Punjab Folk Arts Academy
+title: Contact Us | Rhythm Punjab Folk Arts Academy, Edmonton
+description: Contact Rhythm Punjab Folk Arts Academy in Edmonton: call or text 780-288-4002, email rhythmpunjabfolk@gmail.com, or send an enquiry online.
 desc: Contact page for a Punjabi folk arts academy in Edmonton with phone, email, Instagram and Facebook links and an enquiry form for Bhangra and Dhol classes. Black, gold and red design with a centred crest logo.
 forms: yes
 ---
@@ -34,35 +35,44 @@ forms: yes
     <form class="card" id="contactForm" novalidate>
       <h2 style="font-size:32px">Send an enquiry</h2>
       <div class="row2">
-        <div class="field"><label for="cname">Your name</label><input id="cname" autocomplete="name" required></div>
+        <div class="field"><label for="cname">Your name</label><input type="text" id="cname" autocomplete="name" required></div>
         <div class="field"><label for="cphone">Phone</label><input id="cphone" type="tel" autocomplete="tel"></div>
       </div>
       <div class="field"><label for="cemail">Email</label><input id="cemail" type="email" autocomplete="email" required></div>
       <div class="row2">
         <div class="field"><label for="cprog">Interested in</label>
           <select id="cprog"><option>Bhangra</option><option>Dhol</option><option>Bhangra and Dhol</option><option>Competitive team</option><option>Fees or payment</option><option>Something else</option></select></div>
-        <div class="field"><label for="cage">Student age</label><input id="cage" inputmode="numeric"></div>
+        <div class="field"><label for="cage">Student age</label><input type="text" id="cage" inputmode="numeric"></div>
       </div>
       <div class="field"><label for="cmsg">Message</label><textarea id="cmsg" rows="5"></textarea></div>
-      <button class="btn btn-red" type="submit">Send enquiry</button>
-      <p class="msg" id="sent" style="margin-top:14px">Your email app should open with the message ready to send. If it doesn't, email <strong>rhythmpunjabfolk@gmail.com</strong> or call <strong>(780) 288-4002</strong>.</p>
+      <input type="checkbox" id="cBot" name="botcheck" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="btn btn-red" type="submit" id="cSubmit">Send enquiry</button>
+      <p class="msg" id="sent" role="status" style="margin-top:14px"></p>
       <p class="note" id="cerr" role="alert"></p>
     </form>
   </div>
 </section>
 
+<script src="assets/forms.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
-$("contactForm").addEventListener("submit", e => {
+$("contactForm").addEventListener("submit", async e => {
   e.preventDefault();
   const name = $("cname").value.trim(), email = $("cemail").value.trim();
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("cerr").textContent = "Please add your name and a valid email."; return; }
   $("cerr").textContent = "";
-  const body = `Name: ${name}\nEmail: ${email}\nPhone: ${$("cphone").value}\nInterested in: ${$("cprog").value}\nStudent age: ${$("cage").value}\n\n${$("cmsg").value}`;
-  const href = "mailto:rhythmpunjabfolk@gmail.com?subject=" + encodeURIComponent("Class enquiry: " + $("cprog").value) + "&body=" + encodeURIComponent(body);
+  const btn = $("cSubmit"); btn.disabled = true; btn.textContent = "Sending…";
+  const res = await rpSend("Website enquiry: " + $("cprog").value,
+    { "Name": name, "Email": email, "Phone": $("cphone").value, "Interested in": $("cprog").value, "Student age": $("cage").value, "Message": $("cmsg").value, "replyto": email },
+    $("cBot").checked);
+  btn.disabled = false; btn.textContent = "Send enquiry";
+  if (res === "failed") { $("cerr").textContent = "Sorry, that didn't send. Please call or text 780-288-4002."; return; }
+  $("sent").innerHTML = res === "mailto"
+    ? "Your email app should open with the message ready to send. If it doesn't, email <strong>rhythmpunjabfolk@gmail.com</strong> or call <strong>(780) 288-4002</strong>."
+    : "<strong>Thank you!</strong> Your message has been sent. We'll get back to you soon.";
   $("sent").classList.add("show");
-  location.href = href;
+  if (res === "sent") $("contactForm").reset();
 });
 }
 </script>
