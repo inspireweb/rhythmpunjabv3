@@ -271,7 +271,7 @@ CSP = ("default-src 'self'; "
        "connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net; "
        "frame-src https://www.googletagmanager.com; "
        "form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests")
-Path("_headers").write_text(f"""/*
+Path("_headers").write_text((f"""/*
   Content-Security-Policy: {CSP}
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
@@ -291,10 +291,8 @@ Path("_headers").write_text(f"""/*
 
 /assets/photos/*
   Cache-Control: public, max-age=2592000
-
-/assets/*
-  Cache-Control: public, max-age=2592000
-""")
+""" + "".join(f"\n/assets/{n}\n  Cache-Control: public, max-age=2592000\n" for n in
+               ("logo.webp", "logo-sm.webp", "favicon.png", "apple-touch-icon.png", "logo-512.png", "og-image.jpg"))))
 Path(".assetsignore").write_text("build.py\nsrc\nspa\nREADME.md\n.nojekyll\n__pycache__\n.git\n.github\n")
 print("built sitemap.xml, robots.txt, llms.txt, _headers, .assetsignore")
 

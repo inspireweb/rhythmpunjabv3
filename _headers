@@ -19,5 +19,20 @@
 /assets/photos/*
   Cache-Control: public, max-age=2592000
 
-/assets/*
+/assets/logo.webp
+  Cache-Control: public, max-age=2592000
+
+/assets/logo-sm.webp
+  Cache-Control: public, max-age=2592000
+
+/assets/favicon.png
+  Cache-Control: public, max-age=2592000
+
+/assets/apple-touch-icon.png
+  Cache-Control: public, max-age=2592000
+
+/assets/logo-512.png
+  Cache-Control: public, max-age=2592000
+
+/assets/og-image.jpg
   Cache-Control: public, max-age=2592000
